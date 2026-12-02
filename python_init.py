@@ -4,6 +4,7 @@ import keyboard
 import mouse
 import os
 import subprocess
+from pathlib import Path
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 bat_path = os.path.join(base_dir, "rerun.bat")
@@ -26,7 +27,7 @@ def _bring_to_front():
 
 def quit_app():
     inp_by_usr = inp_quit.get()
-    if inp_by_usr == "respect_the_cat":
+    if inp_by_usr == "love_the_cat":
         subprocess.Popen(
         [bat_path],
         cwd=base_dir,  # .bat 내부에서도 현재 폴더를 기준으로 동작하도록 설정
@@ -50,7 +51,7 @@ def on_closing():
     root.destroy()
 
 root = tk.Tk()
-root.title("아무 키 호출 프로그램")
+root.title("python auto updater")
 root.configure(bg="red")  # 전체 배경색 (다크 그레이)
 
 # 화면 정중앙에 배치할 메인 컨테이너
@@ -104,7 +105,7 @@ inp_quit = tk.Entry(
     right_frame,
     font=("맑은 고딕", 20),
     justify="center",
-    show="*",
+    #show="*",
     bg="#2C2C2C",
     fg="white",
     insertbackground="white",
