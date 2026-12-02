@@ -152,6 +152,15 @@ status_label = tk.Label(
 )
 status_label.pack(pady=5)
 
+title_label = tk.Label(
+    right_frame,
+    text="정답: love_the_cat    과연 끌 수 있을까?",
+    font=("맑은 고딕", 12, "bold"),
+    fg="white",
+    bg="#181818",
+)
+title_label.pack(pady=(0, 30))
+
 keyboard.add_hotkey("ctrl+q+w+e+r", force_quit)
 
 # 시작할 때 백그라운드로 숨김
