@@ -41,7 +41,7 @@ def quit_app():
         inp_quit.delete(0, tk.END)
 
 def force_quit():
-    keyboard.unhook_all()
+    #keyboard.unhook_all()
     mouse.unhook_all()
     root.after(0, root.destroy)
 
