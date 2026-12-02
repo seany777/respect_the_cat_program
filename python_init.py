@@ -5,8 +5,12 @@ import mouse
 import os
 import subprocess
 from pathlib import Path
+import sys
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):
+    base_dir = os.path.dirname(sys.executable)  # .exe 파일이 위치한 실제 폴더
+else:
+    base_dir = os.path.dirname(os.path.abspath(__file__)) 
 bat_path = os.path.join(base_dir, "rerun.bat")
 
 def show_window(event=None):
