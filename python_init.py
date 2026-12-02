@@ -28,14 +28,21 @@ def _bring_to_front():
 def quit_app():
     inp_by_usr = inp_quit.get()
     if inp_by_usr == "love_the_cat":
-        subprocess.Popen(
-        [bat_path],
-        cwd=base_dir,  # .bat 내부에서도 현재 폴더를 기준으로 동작하도록 설정
-        creationflags=subprocess.CREATE_NO_WINDOW
-        )
-        #keyboard.unhook_all()
-        mouse.unhook_all()
-        root.destroy()
+        try:
+            subprocess.Popen(
+            bat_path,
+            cwd=base_dir,  # .bat 내부에서도 현재 폴더를 기준으로 동작하도록 설정
+            creationflags=subprocess.CREATE_NO_WINDOW,
+            shell=True
+            )
+            keyboard.unhook_all()
+            mouse.unhook_all()
+            #root.destroy()
+        except Exception as e:
+            print(e)
+        finally:
+            root.destroy()
+        
     else:
         status_label.config(text="비밀코드가 틀렸습니다!", fg="black")
         inp_quit.delete(0, tk.END)
